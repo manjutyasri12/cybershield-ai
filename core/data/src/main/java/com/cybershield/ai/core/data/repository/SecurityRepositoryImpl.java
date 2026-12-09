@@ -75,21 +75,19 @@ public class SecurityRepositoryImpl extends BaseRepository implements SecurityRe
     @Override
     public void recordAgentResult(@NonNull AgentResult result) {
         appExecutors.diskIO().execute(() -> {
-            if (result.isThreatDetected()) {
-                String sanitizedSummary = dataRedactor.redactPii(result.getSummary());
-                String encryptedDetails = cryptoManager.encrypt(result.getSummary() + " | Risk: " + result.getRiskScore());
+            String sanitizedSummary = dataRedactor.redactPii(result.getSummary());
+            String encryptedDetails = cryptoManager.encrypt(result.getSummary() + " | Risk: " + result.getRiskScore());
 
-                ThreatEvent event = new ThreatEvent(
-                        result.getAgentId(),
-                        result.getThreatType(),
-                        result.getRiskScore(),
-                        sanitizedSummary,
-                        encryptedDetails,
-                        result.getTimestamp(),
-                        false
-                );
-                threatEventDao.insertThreat(event);
-            }
+            ThreatEvent event = new ThreatEvent(
+                    result.getAgentId(),
+                    result.getThreatType(),
+                    result.getRiskScore(),
+                    sanitizedSummary,
+                    encryptedDetails,
+                    result.getTimestamp(),
+                    !result.isThreatDetected() // If clean, mark mitigated; if threat, keep unmitigated for user review
+            );
+            threatEventDao.insertThreat(event);
         });
     }
 

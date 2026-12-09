@@ -12,18 +12,12 @@ import com.cybershield.ai.feature.agents.orchestrator.model.SystemMetrics;
 
 import java.util.List;
 
-import javax.inject.Inject;
-
-import dagger.hilt.android.lifecycle.HiltViewModel;
-
-@HiltViewModel
 public class DashboardViewModel extends ViewModel {
 
     private final SecurityRepository securityRepository;
     private final AdaptiveAgentOrchestrator orchestrator;
     private final AppExecutors appExecutors;
 
-    @Inject
     public DashboardViewModel(
             SecurityRepository securityRepository,
             AdaptiveAgentOrchestrator orchestrator,

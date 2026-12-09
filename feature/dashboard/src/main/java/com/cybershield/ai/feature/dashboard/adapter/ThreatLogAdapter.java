@@ -19,13 +19,19 @@ public class ThreatLogAdapter extends RecyclerView.Adapter<ThreatLogAdapter.View
 
     private final List<ThreatEvent> threatList = new ArrayList<>();
     private final OnMitigateClickListener mitigateListener;
+    private final OnItemClickListener itemClickListener;
 
     public interface OnMitigateClickListener {
         void onMitigateClick(ThreatEvent threat);
     }
 
-    public ThreatLogAdapter(OnMitigateClickListener mitigateListener) {
+    public interface OnItemClickListener {
+        void onItemClick(ThreatEvent threat);
+    }
+
+    public ThreatLogAdapter(OnMitigateClickListener mitigateListener, OnItemClickListener itemClickListener) {
         this.mitigateListener = mitigateListener;
+        this.itemClickListener = itemClickListener;
     }
 
     public void setThreats(List<ThreatEvent> threats) {
@@ -48,7 +54,7 @@ public class ThreatLogAdapter extends RecyclerView.Adapter<ThreatLogAdapter.View
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         ThreatEvent threat = threatList.get(position);
-        holder.bind(threat, mitigateListener);
+        holder.bind(threat, mitigateListener, itemClickListener);
     }
 
     @Override
@@ -64,7 +70,7 @@ public class ThreatLogAdapter extends RecyclerView.Adapter<ThreatLogAdapter.View
             this.binding = binding;
         }
 
-        public void bind(ThreatEvent threat, OnMitigateClickListener listener) {
+        public void bind(ThreatEvent threat, OnMitigateClickListener mitigateListener, OnItemClickListener itemClickListener) {
             binding.tvThreatType.setText(threat.getThreatType());
             binding.tvAgentName.setText(threat.getAgentName());
             binding.tvSummary.setText(threat.getSummary());
@@ -79,8 +85,11 @@ public class ThreatLogAdapter extends RecyclerView.Adapter<ThreatLogAdapter.View
             } else {
                 binding.btnMitigate.setText("Mitigate");
                 binding.btnMitigate.setEnabled(true);
-                binding.btnMitigate.setOnClickListener(v -> listener.onMitigateClick(threat));
+                binding.btnMitigate.setOnClickListener(v -> mitigateListener.onMitigateClick(threat));
             }
+
+            // Click listener on card to view full result window and score anytime
+            binding.getRoot().setOnClickListener(v -> itemClickListener.onItemClick(threat));
         }
     }
 }

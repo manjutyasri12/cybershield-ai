@@ -4,8 +4,6 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
-project.buildDir = 'build_app'
-
 android {
     namespace 'com.cybershield.ai'
     compileSdk 34

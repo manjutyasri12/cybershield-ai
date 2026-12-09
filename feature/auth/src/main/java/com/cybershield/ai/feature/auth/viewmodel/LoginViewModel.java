@@ -9,17 +9,11 @@ import com.cybershield.ai.core.common.utils.AppExecutors;
 import com.cybershield.ai.core.network.auth.FirebaseAuthManager;
 import com.google.firebase.auth.FirebaseUser;
 
-import javax.inject.Inject;
-
-import dagger.hilt.android.lifecycle.HiltViewModel;
-
-@HiltViewModel
 public class LoginViewModel extends BaseViewModel {
 
     private final FirebaseAuthManager authManager;
     private final MutableLiveData<Resource<FirebaseUser>> authResult = new MutableLiveData<>();
 
-    @Inject
     public LoginViewModel(AppExecutors appExecutors, FirebaseAuthManager authManager) {
         super(appExecutors);
         this.authManager = authManager;

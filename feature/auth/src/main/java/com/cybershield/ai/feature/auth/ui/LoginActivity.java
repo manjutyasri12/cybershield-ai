@@ -9,12 +9,17 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.cybershield.ai.core.common.utils.AppExecutors;
+import com.cybershield.ai.core.network.auth.FirebaseAuthManager;
 import com.cybershield.ai.feature.auth.databinding.ActivityLoginBinding;
 import com.cybershield.ai.feature.auth.viewmodel.LoginViewModel;
 
 import java.util.concurrent.Executor;
+
+import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -24,13 +29,25 @@ public class LoginActivity extends AppCompatActivity {
     private ActivityLoginBinding binding;
     private LoginViewModel viewModel;
 
+    @Inject
+    AppExecutors appExecutors;
+
+    @Inject
+    FirebaseAuthManager authManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
+        viewModel = new ViewModelProvider(this, new ViewModelProvider.Factory() {
+            @NonNull
+            @Override
+            public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+                return (T) new LoginViewModel(appExecutors, authManager);
+            }
+        }).get(LoginViewModel.class);
 
         observeViewModel();
         setupListeners();
