@@ -17,6 +17,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.cybershield.ai.core.common.constants.AppConstants;
 import com.cybershield.ai.core.common.utils.AppExecutors;
 import com.cybershield.ai.core.data.repository.SecurityRepository;
+import com.cybershield.ai.core.database.dao.NetworkTestResultDao;
+import com.cybershield.ai.core.network.model.NetworkMetrics;
+import com.cybershield.ai.core.network.monitor.NetworkMonitor;
+import com.cybershield.ai.core.network.speed.SpeedTestEngine;
 import com.cybershield.ai.feature.agents.app_security.AppSecurityAgent;
 import com.cybershield.ai.feature.agents.base.AgentResult;
 import com.cybershield.ai.feature.agents.call_intelligence.CallIntelligenceAgent;
@@ -26,14 +30,17 @@ import com.cybershield.ai.feature.agents.orchestrator.AdaptiveAgentOrchestrator;
 import com.cybershield.ai.feature.agents.payment_protection.PaymentProtectionAgent;
 import com.cybershield.ai.feature.agents.phishing.PhishingDetectorAgent;
 import com.cybershield.ai.feature.agents.sms_security.SmsSecurityAgent;
+import com.cybershield.ai.feature.dashboard.R;
 import com.cybershield.ai.feature.dashboard.adapter.ThreatLogAdapter;
 import com.cybershield.ai.feature.dashboard.databinding.ActivityDashboardBinding;
 import com.cybershield.ai.feature.dashboard.util.AgentResultDialogHelper;
+import com.cybershield.ai.feature.dashboard.util.NetworkSpeedDialogHelper;
 import com.cybershield.ai.feature.dashboard.viewmodel.DashboardViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.Collections;
 import java.util.Date;
+import java.util.Locale;
 
 import javax.inject.Inject;
 
@@ -54,6 +61,15 @@ public class DashboardActivity extends AppCompatActivity {
 
     @Inject
     AppExecutors appExecutors;
+
+    @Inject
+    NetworkMonitor networkMonitor;
+
+    @Inject
+    SpeedTestEngine speedTestEngine;
+
+    @Inject
+    NetworkTestResultDao networkTestResultDao;
 
     @Inject
     PhishingDetectorAgent phishingAgent;
@@ -95,6 +111,18 @@ public class DashboardActivity extends AppCompatActivity {
         setupListeners();
 
         viewModel.runOrchestratorEvaluation();
+        updateNetworkMetrics();
+    }
+
+    private void updateNetworkMetrics() {
+        appExecutors.networkIO().execute(() -> {
+            NetworkMetrics metrics = networkMonitor.captureNetworkMetrics();
+            appExecutors.mainThread().execute(() -> {
+                binding.tvNetworkConnectionType.setText(metrics.getConnectionType());
+                binding.tvLiveDownloadSpeed.setText(String.format(Locale.ROOT, "Down: %.2f Mbps", metrics.getDownloadRateMbps()));
+                binding.tvLiveUploadSpeed.setText(String.format(Locale.ROOT, "Up: %.2f Mbps", metrics.getUploadRateMbps()));
+            });
+        });
     }
 
     private void setupRecyclerView() {
@@ -143,9 +171,14 @@ public class DashboardActivity extends AppCompatActivity {
 
         viewModel.getSystemMetrics().observe(this, metrics -> {
             if (metrics != null) {
-                binding.tvCpuUsage.setText(String.format("CPU: %.1f%%", metrics.getCpuUsagePercent()));
-                binding.tvRamUsage.setText(String.format("RAM: %.1f%%", metrics.getRamUsagePercent()));
+                binding.tvCpuUsage.setText(String.format(Locale.ROOT, "CPU: %.1f%%", metrics.getCpuUsagePercent()));
+                binding.tvRamUsage.setText(String.format(Locale.ROOT, "RAM: %.1f%%", metrics.getRamUsagePercent()));
                 binding.tvBatteryLevel.setText("Battery: " + metrics.getBatteryLevelPercent() + "%");
+
+                // Top Header Battery Status Indicator
+                String batteryText = metrics.getBatteryLevelPercent() + "%" + (metrics.isCharging() ? " ⚡" : "");
+                binding.tvHeaderBatteryPercent.setText(batteryText);
+                binding.ivBatteryIcon.setImageResource(metrics.isCharging() ? R.drawable.ic_battery_charging : R.drawable.ic_battery);
             }
         });
     }
@@ -171,6 +204,10 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        binding.btnTestInternetSpeed.setOnClickListener(v -> {
+            NetworkSpeedDialogHelper.showSpeedTestDialog(this, speedTestEngine, networkTestResultDao);
+        });
+
         binding.btnRunAudit.setOnClickListener(v -> {
             showLoadingAndEvaluate("Full Multi-Agent Security Audit", () -> {
                 viewModel.triggerFullAudit(result -> {
@@ -298,6 +335,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         binding.swipeRefresh.setOnRefreshListener(() -> {
             viewModel.runOrchestratorEvaluation();
+            updateNetworkMetrics();
             binding.swipeRefresh.setRefreshing(false);
         });
     }

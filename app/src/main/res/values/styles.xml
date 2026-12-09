@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.CyberShield" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#2699D6</item>
+        <item name="colorSecondary">#87CEEB</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="android:colorBackground">#F4FAFF</item>
+        <item name="colorOnSurface">#173B57</item>
+        <item name="colorError">#E05252</item>
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:colorAccent">#2E7D32</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

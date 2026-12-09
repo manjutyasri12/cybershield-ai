@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_bg">#F4FAFF</color>
+    <color name="main_surface">#FFFFFF</color>
+    <color name="primary_sky_blue">#2699D6</color>
+    <color name="secondary_sky_blue">#87CEEB</color>
+    <color name="light_blue_surface">#EAF7FF</color>
+    <color name="border_color">#DCEFFA</color>
+    <color name="main_text">#173B57</color>
+    <color name="secondary_text">#71869A</color>
+    <color name="success_color">#22A06B</color>
+    <color name="warning_color">#F0A43A</color>
+    <color name="danger_color">#E05252</color>
+</resources>

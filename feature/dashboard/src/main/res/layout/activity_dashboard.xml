@@ -4,7 +4,7 @@
     android:id="@+id/swipeRefresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface">
+    android:background="@color/primary_bg">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -16,51 +16,200 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- App Title Bar -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CyberShield AI Dashboard"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="24sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- App Title Bar + Top Battery Status Indicator -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:text="Privacy-First Edge &amp; Fog Multi-Agent Protection"
-                android:textColor="?attr/colorSecondary"
-                android:textSize="14sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CyberShield AI"
+                        android:textColor="@color/main_text"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Edge &amp; Fog Protected"
+                        android:textColor="@color/secondary_text"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Small Outline Battery Status Indicator Badge -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="10dp"
+                    app:cardBackgroundColor="@color/light_blue_surface"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/border_color"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp">
+
+                        <ImageView
+                            android:id="@+id/ivBatteryIcon"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_battery"
+                            app:tint="@color/primary_sky_blue" />
+
+                        <TextView
+                            android:id="@+id/tvHeaderBatteryPercent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="--%"
+                            android:textColor="@color/main_text"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- App Shield Avatar -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    app:cardBackgroundColor="@color/light_blue_surface"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/border_color"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_shield"
+                        app:tint="@color/primary_sky_blue" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
             <!-- Orchestrator Status Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
+                app:cardBackgroundColor="@color/main_surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/border_color"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Adaptive Agent Orchestrator"
-                        android:textColor="?attr/colorPrimary"
+                        android:textColor="@color/primary_sky_blue"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvOrchestratorStrategy"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:text="Active Strategy: BALANCED"
-                        android:textSize="16sp" />
+                        android:textColor="@color/main_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvCpuUsage"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="CPU: --"
+                            android:textColor="@color/secondary_text" />
+
+                        <TextView
+                            android:id="@+id/tvRamUsage"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="RAM: --"
+                            android:textColor="@color/secondary_text" />
+
+                        <TextView
+                            android:id="@+id/tvBatteryLevel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Battery: --"
+                            android:textColor="@color/secondary_text" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Compact Network Monitoring & Speed Test Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/main_surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/border_color"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Network Speed &amp; Security"
+                            android:textColor="@color/primary_sky_blue"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvNetworkConnectionType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="WI-FI"
+                            android:textColor="@color/secondary_text"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -69,26 +218,34 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvCpuUsage"
+                            android:id="@+id/tvLiveDownloadSpeed"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="CPU: --" />
+                            android:text="Down: 0.00 Mbps"
+                            android:textColor="@color/main_text"
+                            android:textSize="13sp" />
 
                         <TextView
-                            android:id="@+id/tvRamUsage"
+                            android:id="@+id/tvLiveUploadSpeed"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="RAM: --" />
-
-                        <TextView
-                            android:id="@+id/tvBatteryLevel"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Battery: --" />
+                            android:text="Up: 0.00 Mbps"
+                            android:textColor="@color/main_text"
+                            android:textSize="13sp" />
                     </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTestInternetSpeed"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="14dp"
+                        android:text="Test Internet Speed"
+                        android:textColor="@color/primary_sky_blue"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/primary_sky_blue" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -96,21 +253,24 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
+                android:layout_marginBottom="20dp"
+                app:cardBackgroundColor="@color/main_surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/border_color"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="System Security Status"
-                        android:textColor="?attr/colorPrimary"
+                        android:textColor="@color/primary_sky_blue"
                         android:textStyle="bold" />
 
                     <TextView
@@ -119,36 +279,50 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Status: Auditing..."
-                        android:textSize="16sp" />
+                        android:textColor="@color/main_text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvItemsScanned"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Items Scanned: 0" />
+                        android:text="Items Scanned: 0"
+                        android:textColor="@color/secondary_text" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Active Threats: " />
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvActiveThreatsCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textColor="?attr/colorError"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Active Threats: "
+                            android:textColor="@color/secondary_text" />
+
+                        <TextView
+                            android:id="@+id/tvActiveThreatsCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/danger_color"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRunAudit"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="52dp"
                         android:layout_marginTop="16dp"
-                        android:text="Run Full Security Audit" />
+                        android:text="Run Full Security Audit"
+                        android:textColor="@android:color/white"
+                        app:backgroundTint="@color/primary_sky_blue"
+                        app:cornerRadius="14dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -156,10 +330,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="12dp"
                 android:text="AI Agent Feature Suite"
-                android:textColor="?attr/colorOnSurface"
+                android:textColor="@color/main_text"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -167,72 +340,93 @@
                 android:id="@+id/btnTestPhishing"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginBottom="8dp"
                 android:text="1. Test Phishing URL Agent"
-                android:textAlignment="textStart" />
+                android:textAlignment="textStart"
+                android:textColor="@color/main_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/border_color" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTestMalware"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginBottom="8dp"
                 android:text="2. Test Malware &amp; Anomaly Agent"
-                android:textAlignment="textStart" />
+                android:textAlignment="textStart"
+                android:textColor="@color/main_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/border_color" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTestNetwork"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginBottom="8dp"
                 android:text="3. Test Network Guard Agent"
-                android:textAlignment="textStart" />
+                android:textAlignment="textStart"
+                android:textColor="@color/main_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/border_color" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTestCall"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginBottom="8dp"
                 android:text="4. Test Call Intelligence Agent"
-                android:textAlignment="textStart" />
+                android:textAlignment="textStart"
+                android:textColor="@color/main_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/border_color" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTestPayment"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginBottom="8dp"
                 android:text="5. Test Payment Protection Agent"
-                android:textAlignment="textStart" />
+                android:textAlignment="textStart"
+                android:textColor="@color/main_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/border_color" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTestSms"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginBottom="8dp"
                 android:text="6. Test SMS Security Agent (11 Scams)"
-                android:textAlignment="textStart" />
+                android:textAlignment="textStart"
+                android:textColor="@color/main_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/border_color" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTestApp"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_height="48dp"
+                android:layout_marginBottom="20dp"
                 android:text="7. Run App Security Agent Audit"
-                android:textAlignment="textStart" />
+                android:textAlignment="textStart"
+                android:textColor="@color/main_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/border_color" />
 
             <!-- Threat Feed Header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="12dp"
                 android:text="Live Threat &amp; Anomaly Logs"
-                android:textColor="?attr/colorOnSurface"
+                android:textColor="@color/main_text"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 

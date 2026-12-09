@@ -6,6 +6,7 @@ import androidx.room.Room;
 
 import com.cybershield.ai.core.common.constants.AppConstants;
 import com.cybershield.ai.core.database.AppDatabase;
+import com.cybershield.ai.core.database.dao.NetworkTestResultDao;
 import com.cybershield.ai.core.database.dao.SecurityScanDao;
 import com.cybershield.ai.core.database.dao.ThreatEventDao;
 
@@ -41,5 +42,11 @@ public final class DatabaseModule {
     @Singleton
     public static SecurityScanDao provideSecurityScanDao(AppDatabase database) {
         return database.securityScanDao();
+    }
+
+    @Provides
+    @Singleton
+    public static NetworkTestResultDao provideNetworkTestResultDao(AppDatabase database) {
+        return database.networkTestResultDao();
     }
 }
