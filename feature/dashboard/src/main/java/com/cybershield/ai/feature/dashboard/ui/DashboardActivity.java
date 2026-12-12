@@ -18,6 +18,7 @@ import com.cybershield.ai.core.common.constants.AppConstants;
 import com.cybershield.ai.core.common.utils.AppExecutors;
 import com.cybershield.ai.core.data.repository.SecurityRepository;
 import com.cybershield.ai.core.database.dao.NetworkTestResultDao;
+import com.cybershield.ai.core.network.api.FogNodeApi;
 import com.cybershield.ai.core.network.model.NetworkMetrics;
 import com.cybershield.ai.core.network.monitor.NetworkMonitor;
 import com.cybershield.ai.core.network.speed.SpeedTestEngine;
@@ -34,6 +35,7 @@ import com.cybershield.ai.feature.dashboard.R;
 import com.cybershield.ai.feature.dashboard.adapter.ThreatLogAdapter;
 import com.cybershield.ai.feature.dashboard.databinding.ActivityDashboardBinding;
 import com.cybershield.ai.feature.dashboard.util.AgentResultDialogHelper;
+import com.cybershield.ai.feature.dashboard.util.FogDashboardDialogHelper;
 import com.cybershield.ai.feature.dashboard.util.NetworkSpeedDialogHelper;
 import com.cybershield.ai.feature.dashboard.viewmodel.DashboardViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -70,6 +72,9 @@ public class DashboardActivity extends AppCompatActivity {
 
     @Inject
     NetworkTestResultDao networkTestResultDao;
+
+    @Inject
+    FogNodeApi fogNodeApi;
 
     @Inject
     PhishingDetectorAgent phishingAgent;
@@ -204,6 +209,10 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        binding.btnFogDashboard.setOnClickListener(v -> {
+            FogDashboardDialogHelper.showFogDashboard(this, fogNodeApi, appExecutors);
+        });
+
         binding.btnTestInternetSpeed.setOnClickListener(v -> {
             NetworkSpeedDialogHelper.showSpeedTestDialog(this, speedTestEngine, networkTestResultDao);
         });

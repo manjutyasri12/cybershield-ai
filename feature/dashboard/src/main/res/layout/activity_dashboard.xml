@@ -170,6 +170,18 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Collaborative Fog Security Agent Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFogDashboard"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="16dp"
+                android:text="Collaborative Fog Security Agent"
+                android:textColor="@color/primary_sky_blue"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/primary_sky_blue" />
+
             <!-- Compact Network Monitoring & Speed Test Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

@@ -39,7 +39,7 @@ public class FirebaseAuthManager {
                         callback.onResult(Resource.error("Authentication failed: empty user", null));
                     }
                 })
-                .addOnFailureListener(e -> callback.onResult(Resource.error(e.getMessage() != null ? e.getMessage() : "Authentication error", e)));
+                .addOnFailureListener(e -> callback.onResult(Resource.error(e.getMessage() != null ? e.getMessage() : "Authentication failed", e)));
     }
 
     public void signUpWithEmail(String email, String password, AuthCallback callback) {
@@ -51,7 +51,33 @@ public class FirebaseAuthManager {
                         callback.onResult(Resource.error("User creation failed", null));
                     }
                 })
-                .addOnFailureListener(e -> callback.onResult(Resource.error(e.getMessage() != null ? e.getMessage() : "Registration error", e)));
+                .addOnFailureListener(e -> callback.onResult(Resource.error(e.getMessage() != null ? e.getMessage() : "Registration failed", e)));
+    }
+
+    public void sendEmailVerification(FirebaseUser user, ActionCallback callback) {
+        if (user != null) {
+            user.sendEmailVerification()
+                    .addOnSuccessListener(aVoid -> callback.onResult(Resource.success(null)))
+                    .addOnFailureListener(e -> callback.onResult(Resource.error(e.getMessage() != null ? e.getMessage() : "Failed to send verification email", e)));
+        } else {
+            callback.onResult(Resource.error("User session expired", null));
+        }
+    }
+
+    public void sendPasswordResetEmail(String email, ActionCallback callback) {
+        firebaseAuth.sendPasswordResetEmail(email)
+                .addOnSuccessListener(aVoid -> callback.onResult(Resource.success(null)))
+                .addOnFailureListener(e -> callback.onResult(Resource.error(e.getMessage() != null ? e.getMessage() : "Password reset failed", e)));
+    }
+
+    public void reloadUser(FirebaseUser user, ActionCallback callback) {
+        if (user != null) {
+            user.reload()
+                    .addOnSuccessListener(aVoid -> callback.onResult(Resource.success(null)))
+                    .addOnFailureListener(e -> callback.onResult(Resource.error(e.getMessage() != null ? e.getMessage() : "User refresh failed", e)));
+        } else {
+            callback.onResult(Resource.error("No active user session", null));
+        }
     }
 
     public void signOut() {
@@ -60,5 +86,9 @@ public class FirebaseAuthManager {
 
     public interface AuthCallback {
         void onResult(Resource<FirebaseUser> result);
+    }
+
+    public interface ActionCallback {
+        void onResult(Resource<Void> result);
     }
 }
